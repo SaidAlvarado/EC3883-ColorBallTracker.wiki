@@ -12,4 +12,14 @@ El marcador usado es el siguiente:
 
 ### GUI
 
-La interfaz gráfica consiste de 2 partes. Una te muestra la imágen que está viendo la cámara
+La interfaz gráfica consiste de 2 partes. Una te muestra la imagen que está viendo la cámara, y otra que muestra la imagen corregida. Esta segunda tiene las siguientes opciones:
+
+![Aplicación de Detección de Pelotas](https://github.com/SaidAlvarado/EC3883-ColorBallTracker/blob/master/figures/wiki/wiki_figure_2.png)
+
+1. **Track AR Marker:**  
+    - **1**: El programa activamente busca el marcador AR para recuadrar la pista en la vista aérea.
+    - **0**: El programa recuerda la última corrección que hizo y la sigue usando en vez de intentar conseguir el marcador nuevamente (Bueno para evitar vibraciones en la imagen).
+2. **Field Length \[cm\]**: 
+El tamaño de la cancha en pantalla es modificable. Este es el largo de la cancha en centímetros, como está definido en la figura.
+3. **Field Width \[cm\]**: 
+El tamaño de la cancha en pantalla es modificable. Este es el ancho de la cancha en centímetros, como está definido en la figura.
