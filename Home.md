@@ -10,7 +10,7 @@ El marcador usado es el siguiente:
 </p>
 
 
-### GUI
+# Opciones del GUI:
 
 La interfaz gráfica consiste de 2 partes. Una te muestra la imagen que está viendo la cámara, y otra que muestra la imagen corregida. Esta segunda tiene las siguientes opciones:
 
@@ -28,3 +28,7 @@ El tamaño de la cancha en pantalla es modificable. Este es el largo de la canch
 El tamaño de la cancha en pantalla es modificable. Este es el ancho de la cancha en centímetros, como está definido en la figura.
 4. **Reset Tracked Colors**:
 Presiona este slider para resetear las pelotas que están siendo rastreadas en la pantalla. Con moverlo de posición basta, no importa en qué posición quede.
+
+
+# Instrucciones de Uso:
+
