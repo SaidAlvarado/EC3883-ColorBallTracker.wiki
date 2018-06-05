@@ -6,7 +6,7 @@ Esta aplicación recibe el video de una cámara, ubica una marcador AR en la ima
 El marcador usado es el siguiente:
 
 <p align="center">
-  <img width="200" height="200" src="https://github.com/SaidAlvarado/EC3883-ColorBallTracker/blob/master/figures/marker_27.jpg">
+  <img src="https://github.com/SaidAlvarado/EC3883-ColorBallTracker/blob/master/figures/marker_27.jpg">
 </p>
 
 
