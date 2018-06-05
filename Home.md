@@ -14,7 +14,10 @@ El marcador usado es el siguiente:
 
 La interfaz gráfica consiste de 2 partes. Una te muestra la imagen que está viendo la cámara, y otra que muestra la imagen corregida. Esta segunda tiene las siguientes opciones:
 
-![Aplicación de Detección de Pelotas](https://github.com/SaidAlvarado/EC3883-ColorBallTracker/blob/master/figures/wiki/wiki_figure_2.png)
+
+<p align="center">
+  <img width="300" height="300" src="https://github.com/SaidAlvarado/EC3883-ColorBallTracker/blob/master/figures/wiki/wiki_figure_2.png">
+</p>
 
 1. **Track AR Marker:**  
     - **1**: El programa activamente busca el marcador AR para recuadrar la pista en la vista aérea.
@@ -23,3 +26,5 @@ La interfaz gráfica consiste de 2 partes. Una te muestra la imagen que está vi
 El tamaño de la cancha en pantalla es modificable. Este es el largo de la cancha en centímetros, como está definido en la figura.
 3. **Field Width \[cm\]**: 
 El tamaño de la cancha en pantalla es modificable. Este es el ancho de la cancha en centímetros, como está definido en la figura.
+4. **Reset Tracked Colors**:
+Presiona este slider para resetear las pelotas que están siendo rastreadas en la pantalla. Con moverlo de posición basta, no importa en qué posición quede.
