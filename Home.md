@@ -32,3 +32,24 @@ Presiona este slider para resetear las pelotas que están siendo rastreadas en l
 
 # Instrucciones de Uso:
 
+Estas instrucciones asumen que se tiene el programa instalado en la carpeta portátil  de **WinPython**.
+
+1. Iniciar el command prompt de powershell incluido en la carpeta "WinPython Powershell Prompt.exe", como se ve en la figura.
+<p align="center">
+  <img width="70%" height="70%" src="https://github.com/SaidAlvarado/EC3883-ColorBallTracker/blob/master/figures/wiki/wiki_figure_9.png">
+</p>
+El terminal de comandos debería verse como alguno de los siguientes 2:
+<p align="center">
+  <img width="70%" height="70%" src="https://github.com/SaidAlvarado/EC3883-ColorBallTracker/blob/master/figures/wiki/wiki_figure_9.png">
+</p>
+
+2. Usar siguiente comando para moverte desde la carpeta predeterminada de inicio a la carpeta donde está la aplicación: 
+```bash
+cd ..\Ball_Locating_Server
+```
+
+3. Iniciar la aplicación con el siguiente comando. Donde el número **1** es el número de la cámara que se quiere usar. Puede ser 0, 1, 2, depende de cuántas cámaras tengas conectadas a tu computadora.
+```bash
+python main.py -c 1
+```
+4. hola 
