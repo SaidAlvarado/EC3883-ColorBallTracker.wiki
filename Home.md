@@ -52,7 +52,7 @@ cd ..\Ball_Locating_Server
 ```bash
 python main.py -c 1
 ```
-4. Usa los sliders de opciones de la aplicación para configurar el tamaño de cancha como fue descrito en la sección anterior.
+4. Usa los sliders de opciones de la aplicación para configurar el tamaño de cancha como fue descrito en la sección anterior. Cuadrar la cámara al lugar deseado, asegurarse de que el marcador AR esté visible y seleccionar la opción "Track AR Marker" para que la imagen deje de vibrar.
 
 5. Para comenzar el rastreado de las pelotas, ubica las pelotas que desees rastrear con el mouse.
 <p align="center">
@@ -65,7 +65,7 @@ Y dale click a la pelota en la pantalla para indicarle a la herramienta que dese
 
 Si le diste click al color equivocado, recuerda que el 4° slider de las opciones puede deseleccionar los colores elegidos.
 
-6. Para recibir los datos del servidor, se puede acceder a la página```http://localhost:8000``` donde se verá el arreglo con la información de las pelotas rastreadas (cambiar "localhost" por la dirección IP de la computadora corriendo el servidor). Como se ve a continuación:
+6. Para recibir los datos del servidor, se puede acceder a la página```http://localhost:8000``` donde se verá el arreglo con la información de las pelotas rastreadas (cambiar ```localhost``` por la dirección IP de la computadora corriendo el servidor). Como se ve a continuación:
 
 <p align="center">
   <img src="https://github.com/SaidAlvarado/EC3883-ColorBallTracker/blob/master/figures/wiki/wiki_figure_5.png">
@@ -92,7 +92,7 @@ donde:
 Para que los estudiantes pudieran libremente usar la aplicación sin tener que preocuparse por instalar Python en sus computadoras, o configurar la librerías usadas, se empaquetó la aplicación en una Distribución de [WinPython](https://winpython.github.io/).
 
 
-WinPython es basicamente un Python completo en una carpeta que puedes copiar y pegar de un lado al otro. Esto otorga gran versatilidad y portatibilidad  a las aplicaciones, a cambio de cierto rendimiento y velocidad. Sin embargo, este sistema también puede causar algunos glitches visuales en la aplicación. Puede que su aplicación se vea así:
+WinPython es básicamente un Python completo en una carpeta que puedes copiar y pegar de un lado al otro. Esto otorga gran versatilidad y portatibilidad  a las aplicaciones, a cambio de cierto rendimiento y velocidad. Sin embargo, este sistema también puede causar algunos glitches visuales en la aplicación. Puede que su aplicación se vea así:
 
 <p align="center">
   <img src="https://github.com/SaidAlvarado/EC3883-ColorBallTracker/blob/master/figures/wiki/wiki_figure_7.png">
@@ -103,3 +103,96 @@ Si esto ocurre, observe a continuación la relación entre la aplicación en win
 <p align="center">
   <img src="https://github.com/SaidAlvarado/EC3883-ColorBallTracker/blob/master/figures/wiki/wiki_figure_8.png">
 </p>
+
+
+# Modificar el código:
+
+Hay varias formas de modificar el código para cambiar su comportamiento, a continuación se presentan algunas ideas.
+
+### Más Etiquetas de Colores
+
+El código aproxima el color de las pelotas una serie de etiquetas (R,G,B) predefinidas en la linea 20 del archivo ```ColorTracker.py```
+
+```python
+# Dictionary of recognized color labels.
+self.RGB_dictionary = OrderedDict({
+    "RED": (255, 0, 0),
+    "GREEN": (0, 255, 0),
+    "BLUE": (0, 0, 255),
+    "CYAN": (0, 255, 255),
+    # It doesn't recognize Magenta very well.
+    # "MAGENTA": (255, 0, 255),
+    "YELLOW": (255, 255, 0),
+        })
+```
+
+Si se quisiera agregar la etiqueta ```PINK``` al programa, se podrían modificar las lineas mostradas de la siguiente manera:
+
+```python
+# Dictionary of recognized color labels.
+self.RGB_dictionary = OrderedDict({
+    "PINK": (255, 100, 100),
+    "RED": (255, 0, 0),
+    "GREEN": (0, 255, 0),
+    "BLUE": (0, 0, 255),
+    "CYAN": (0, 255, 255),
+    # It doesn't recognize Magenta very well.
+    # "MAGENTA": (255, 0, 255),
+    "YELLOW": (255, 255, 0),
+        })
+```
+
+
+### Detección más Robusta de Colores
+
+Cuando se le da click a un color en la pantalla, el programa lo registra y lo usa como base para detectar colores similares usando un intervalo de confianza definido en la linea 34 de ```ColorTracker.py```
+
+```python
+self.margins = { "hue": 0.05,
+      "saturation": 0.3,
+      "value": 0.3
+      }
+```
+Si se quisiera aumentar el intervalo de incertidumbre del ```hue``` de 5% a 10% para que el algoritmo sea más resistente a variaciones en el color de las pelotas, se podría escribir lo siguiente:
+
+```python
+self.margins = { "hue": 0.1,
+      "saturation": 0.3,
+      "value": 0.3
+      }
+```
+
+### Imprimir tu Propio Marcador AR
+
+El programa usa el hecho de que el marcador AR es cuadrado y mide 14.4cm de lado para corregir la perspectiva de la imagen y usarlo como referencia para medir la posición de las pelotas. Si desean imprimir sus propios marcadores AR para usar, le deben informar al programa de qué largo (en metros) en el lado del cuadrado negro del marcador. Cambiando la linea 155 de ```main.py```. de:
+
+```python
+    ar_tracker = ARTracker(debug_flag = args["debug"])
+```
+a
+
+```python
+    ar_tracker = ARTracker(debug_flag = args["debug"], marker_size = 0.144)
+```
+donde 0.144 es el tamaño (en metros) de lado negro de marcador AR.
+
+
+# Ejemplo para leer el servidor:
+
+El servidor que envía la posición de las pelotas es un servidor WEB que recibe un GET request y responde con un paquete de JSON. El paquete de JSON contiene un arreglo con pequeños arreglos que guardan la información de las pelotas detectadas. Para recibir ese paquete desde Python recomiendo el siguiente código, que lo pueden encontrar en el repositorio en ```examples/GET-Request-example.py```.
+
+```python
+import requests
+# Define the IP address and Port of the Server.
+ip_address = "127.0.0.1"
+port = "8000"
+# Make the request
+r = requests.get("http://" + ip_address + ":" + port)
+
+# Move the response to another variable
+response = r.json()
+# Print the response
+print(response)
+```
+
+Este código recibe el arreglo con la información de las pelotas en la variable ```response```
