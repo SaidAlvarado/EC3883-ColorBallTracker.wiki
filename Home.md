@@ -40,7 +40,7 @@ Estas instrucciones asumen que se tiene el programa instalado en la carpeta port
 </p>
 El terminal de comandos debería verse como alguno de los siguientes 2:
 <p align="center">
-  <img width="70%" height="70%" src="https://github.com/SaidAlvarado/EC3883-ColorBallTracker/blob/master/figures/wiki/wiki_figure_9.png">
+  <img width="90%" height="90%" src="https://github.com/SaidAlvarado/EC3883-ColorBallTracker/blob/master/figures/wiki/wiki_figure_12.png">
 </p>
 
 2. Usar siguiente comando para moverte desde la carpeta predeterminada de inicio a la carpeta donde está la aplicación: 
@@ -52,4 +52,31 @@ cd ..\Ball_Locating_Server
 ```bash
 python main.py -c 1
 ```
-4. hola 
+4. Usa los sliders de opciones de la aplicación para configurar el tamaño de cancha como fue descrito en la sección anterior.
+
+5. Para comenzar el rastreado de las pelotas, ubica las pelotas que desees rastrear con el mouse.
+<p align="center">
+  <img width="60%" height="60%" src="https://github.com/SaidAlvarado/EC3883-ColorBallTracker/blob/master/figures/wiki/wiki_figure_3.png">
+</p>
+Y dale click a la pelota en la pantalla para indicarle a la herramienta que deseas rastrearla.
+<p align="center">
+  <img width="60%" height="60%" src="https://github.com/SaidAlvarado/EC3883-ColorBallTracker/blob/master/figures/wiki/wiki_figure_4.png">
+</p>
+
+Si le diste click al color equivocado, recuerda que el 4° slider de las opciones puede deseleccionar los colores elegidos.
+
+6. Para recibir los datos del servidor, se puede acceder a la página```http://localhost:8000``` donde se verá el arreglo con la información de las pelotas rastreadas. Como se ve a continuación:
+
+<p align="center">
+  <img src="https://github.com/SaidAlvarado/EC3883-ColorBallTracker/blob/master/figures/wiki/wiki_figure_5.png">
+</p>
+
+La información de las pelotas viene en arreglos, y contiene la siguiente información:
+<p align="center">
+  <img width="60%" height="60%" src="https://github.com/SaidAlvarado/EC3883-ColorBallTracker/blob/master/figures/wiki/wiki_figure_6.png">
+</p>
+donde:
+-**x**: Es la posición de la pelota en el eje X (ancho) en metros, variable flotante.
+-**y**: Es la posición de la pelota en el eje Y (largo) en metros, variable flotante.
+-**radius**: El radio de la pelota en metros, variable flotante.
+-**COLOR**: Una etiqueta con el color detectado de la pelota, es un string de un color determinado (Ej. "RED", "GREEN", "YELLOW", "CYAN"...)
